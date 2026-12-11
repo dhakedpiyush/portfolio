@@ -45,6 +45,26 @@
   --radius-2xl: calc(var(--radius) + 8px);
 }
 
+/* Record layout — light, Lightning-record-page style design tokens */
+@theme {
+  --font-rec: 'Onest', 'Helvetica Neue', Arial, sans-serif;
+  --font-rec-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  --color-rec-ink: #111827;
+  --color-rec-body: #374151;
+  --color-rec-muted: #4B5563;
+  --color-rec-line: #E5E7EB;
+  --color-rec-line-strong: #D1D5DB;
+  --color-rec-canvas: #F4F5F7;
+  --color-rec-subtle: #F9FAFB;
+  --color-rec-chip: #F3F4F6;
+  --color-rec-accent: #1D4ED8;
+  --color-rec-tint: #DBE4FA;
+  --color-rec-tint-ink: #1E3A8A;
+  --color-rec-wash: #EEF3FF;
+  --color-rec-sky: #BFD3FE;
+}
+
 :root {
   /* Professional dark — near-black base, steel blue primary */
   --background: 220 15% 6%;
@@ -111,19 +131,27 @@
   
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    scroll-padding-top: 84px; /* clears the sticky header on anchor jumps */
+    overflow-x: clip; /* not hidden: hidden would break position: sticky */
     max-width: 100%;
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
-    overflow-x: hidden;
+    @apply font-sans antialiased text-foreground;
+    background-color: #F4F5F7;
+    overflow-x: clip; /* not hidden: hidden would break position: sticky */
     max-width: 100%;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     @apply tracking-tight font-bold;
+  }
+
+  /* Record layout uses one family throughout; utilities still win over this. */
+  .record h1, .record h2, .record h3, .record h4 {
+    font-family: inherit;
+    letter-spacing: normal;
   }
 }
 

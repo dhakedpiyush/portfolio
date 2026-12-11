@@ -1,37 +1,40 @@
-import { ScrollProgress } from "@/components/ScrollProgress";
-import { Background } from "@/components/Background";
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { Stats } from "@/components/Stats";
-import { Marquee } from "@/components/Marquee";
-import { About } from "@/components/About";
-import { Experience } from "@/components/Experience";
-import { Skills } from "@/components/Skills";
-import { Certifications } from "@/components/Certifications";
-import { Projects } from "@/components/Projects";
-import { Contact } from "@/components/Contact";
-import { Footer } from "@/components/Footer";
+import { MotionConfig } from "framer-motion";
+import { CareerPath, ProfileCard, SiteHeader } from "@/components/record/Profile";
+import { AboutCard, CurrentWork, Engagements, ManagedPackages } from "@/components/record/Work";
+import { TechnicalExpertise } from "@/components/record/Expertise";
+import { Certifications, Contact, ExperienceTimeline } from "@/components/record/Sidebar";
 
 export default function Home() {
   return (
-    <div className="relative bg-background min-h-screen text-foreground selection:bg-primary/30">
-      <Background />
-      <ScrollProgress />
-      <Navbar />
+    <MotionConfig reducedMotion="user">
+      <div className="record font-rec text-rec-ink bg-rec-canvas antialiased min-h-screen selection:bg-rec-tint">
+        <SiteHeader />
+        <div className="max-w-[1240px] mx-auto px-[clamp(16px,3vw,40px)] pt-1 pb-10 box-border flex flex-col gap-5">
+          <ProfileCard />
+          <CareerPath />
 
-      <main>
-        <Hero />
-        <Stats />
-        <Marquee />
-        <About />
-        <Experience />
-        <Skills />
-        <Certifications />
-        <Projects />
-        <Contact />
-      </main>
+          <div className="flex flex-wrap items-start gap-5">
+            <main className="flex-[2_1_640px] min-w-0 flex flex-col gap-5">
+              <AboutCard />
+              <CurrentWork />
+              <TechnicalExpertise />
+              <ManagedPackages />
+              <Engagements />
+            </main>
 
-      <Footer />
-    </div>
+            <aside className="flex-[1_1_320px] min-w-0 flex flex-col gap-5">
+              <ExperienceTimeline />
+              <Certifications />
+              <Contact />
+            </aside>
+          </div>
+
+          <footer className="flex flex-wrap justify-between gap-x-6 gap-y-2 pt-3 text-[13px] leading-5 text-rec-muted">
+            <span>© {new Date().getFullYear()} Piyush Dhaked</span>
+            <span>Jaipur, Rajasthan, India</span>
+          </footer>
+        </div>
+      </div>
+    </MotionConfig>
   );
 }
