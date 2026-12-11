@@ -6,11 +6,27 @@ import { SplitText } from "@/components/ui/split-text";
 
 const EXPERIENCES = [
   {
-    role: "Salesforce Developer L2 & Project Lead",
-    company: "Metadologie",
-    period: "Apr 2026 – Present",
+    role: "Sr. Salesforce Developer & Consultant",
+    company: "Celebal Technologies",
+    period: "Jul 2026 – Present",
     location: "Jaipur, Rajasthan",
     current: true,
+    description: "Designing the Salesforce side of a Databricks-driven AI solution and integrating it with a very large enterprise system.",
+    highlights: [
+      "Design Salesforce solutions that make a Databricks-driven AI solution work natively on Salesforce.",
+      "Own the integration between Salesforce, Databricks, and a very large enterprise system.",
+      "Lead client meetings and requirement gathering, turning business needs into technical designs.",
+      "Work across solution design and hands-on development, from architecture through delivery.",
+    ],
+    accentColor: "hsl(197 100% 44%)",
+    accentRgb: "0,161,224",
+  },
+  {
+    role: "Salesforce Developer L2 & Project Lead",
+    company: "Metadologie",
+    period: "Apr 2026 – Jul 2026",
+    location: "Jaipur, Rajasthan",
+    current: false,
     description: "Leading solution design and development teams on enterprise Salesforce implementations.",
     highlights: [
       "Work directly with stakeholders on requirement gathering, scope definition, and project kickoffs.",

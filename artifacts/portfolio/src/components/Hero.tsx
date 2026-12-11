@@ -106,9 +106,9 @@ export function Hero() {
             className="mb-5 md:mb-6"
           >
             <h2 className="text-lg md:text-3xl font-display text-muted-foreground mb-2">
-              Salesforce Developer L2 & Project Lead
+              Sr. Salesforce Developer & Consultant
               <br />
-              <span className="text-primary">@ Metadologie Inc</span>
+              <span className="text-primary">@ Celebal Technologies</span>
             </h2>
             <div className="flex items-center justify-center md:justify-start gap-2 text-xs md:text-sm">
               <a
@@ -122,13 +122,13 @@ export function Hero() {
               </a>
               <span className="text-border shrink-0">·</span>
               <a
-                href="https://www.metadologie.com/"
+                href="https://www.celebaltech.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 whitespace-nowrap text-muted-foreground hover:text-primary transition-colors group"
               >
                 <Globe size={12} className="text-primary shrink-0 group-hover:scale-110 transition-transform" />
-                metadologie.com
+                celebaltech.com
               </a>
             </div>
           </motion.div>
@@ -140,7 +140,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.35 }}
             className="text-sm md:text-lg text-foreground/70 max-w-xl mb-6 md:mb-10 leading-relaxed px-2 md:px-0"
           >
-            5x Certified Salesforce Developer L2 with 4 years of experience specializing in Apex, LWC, and Service Cloud. Based in Jaipur, building enterprise-scale solutions.
+            5x Certified Sr. Salesforce Developer & Consultant with 4+ years of experience in Apex, LWC, and Service Cloud. Currently bringing Databricks-driven AI solutions to Salesforce for enterprise clients.
           </motion.p>
 
           {/* Group 4: Buttons */}

@@ -1,13 +1,15 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type Variants } from "framer-motion";
-import { MapPin, Code2, Layers, Users } from "lucide-react";
+import { MapPin, Code2, Layers, Users, BrainCircuit, Workflow } from "lucide-react";
 import { SplitText } from "@/components/ui/split-text";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 const expertise = [
   { icon: Code2, label: "Apex & LWC" },
+  { icon: BrainCircuit, label: "Databricks AI on Salesforce" },
+  { icon: Workflow, label: "Solution Design & Integration" },
   { icon: Layers, label: "Service Cloud" },
-  { icon: Users, label: "Team Leadership" },
+  { icon: Users, label: "Client Consulting" },
 ];
 
 const containerVariants: Variants = {
@@ -88,13 +90,13 @@ export function About() {
                 </h3>
                 <div className="space-y-3.5 text-foreground/70 leading-relaxed text-sm">
                   <p>
-                    I'm a <strong className="text-foreground/95 font-semibold">Salesforce Developer L2 & Project Lead at Metadologie</strong> with 4 years of experience building and delivering scalable B2B solutions. I work across Apex, LWC, and Service Cloud — from writing complex business logic to architecting full implementations.
+                    I'm a <strong className="text-foreground/95 font-semibold">Sr. Salesforce Developer & Consultant at Celebal Technologies</strong> with 4+ years of experience building and delivering scalable B2B solutions. I work across Apex, LWC, and Service Cloud — from writing complex business logic to architecting full implementations.
                   </p>
                   <p>
                     I have a strong track record of translating complex or ambiguous requirements into clean, maintainable technical solutions. I've worked hands-on with managed packages like <strong className="text-foreground/85">AvSight, AuthVia, and Accounting Seed</strong> across multiple client engagements.
                   </p>
                   <p>
-                    In my L2 role, I lead solution design, drive requirement gathering with stakeholders, run code reviews, and mentor junior developers on the team — making sure we're following Salesforce best practices across every project. I'm a <strong className="text-foreground/85">Four Star Ranger</strong> on Trailhead and keep up with what's new on the platform — <strong className="text-foreground/85">Agentforce</strong> being the most recent one I've gone deep on.
+                    At Celebal, I'm working on a <strong className="text-foreground/85">Databricks-driven AI solution</strong> — designing how it runs on Salesforce and handling its integration with a very large enterprise system. I lead client meetings and requirement gathering, and own the Salesforce solution design that ties it all together. Before that, as Developer L2 & Project Lead at Metadologie, I led delivery teams, ran code reviews, and mentored junior developers. I'm a <strong className="text-foreground/85">Four Star Ranger</strong> on Trailhead and keep up with what's new on the platform — <strong className="text-foreground/85">Agentforce</strong> being the most recent one I've gone deep on.
                   </p>
                 </div>
 

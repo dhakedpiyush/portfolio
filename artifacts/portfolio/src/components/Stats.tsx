@@ -3,7 +3,7 @@ import CountUp from "react-countup";
 import { useInView } from "react-intersection-observer";
 
 const stats = [
-  { value: 4, suffix: "", label: "Years Experience", description: "in Salesforce ecosystem" },
+  { value: 4, suffix: "+", label: "Years Experience", description: "in Salesforce ecosystem" },
   { value: 5, suffix: "x", label: "Salesforce Certified", description: "across multiple clouds" },
   { value: 9, suffix: "+", label: "Projects Delivered", description: "across 4 continents" },
   { value: 5, suffix: "+", label: "Salesforce Clouds", description: "deployed & customized" },
