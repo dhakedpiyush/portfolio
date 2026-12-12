@@ -15,7 +15,7 @@ const NAV = [
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-const SCROLL_THRESHOLD = 50;
+const SCROLL_THRESHOLD = 0;
 const EASE = [0.215, 0.61, 0.355, 1] as const;
 
 /** True once the page is scrolled past the threshold (rAF-throttled). */
@@ -62,7 +62,7 @@ function LogoMark({ scrolled }: { scrolled: boolean }) {
             : { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }
         }
         transition={transition}
-        className="col-start-1 row-start-1 origin-left w-9 h-9 rounded-[10px] bg-rec-accent text-white flex items-center justify-center font-rec-mono text-[13px] font-medium tracking-[-0.06em]"
+        className="col-start-1 row-start-1 origin-left text-rec-accent font-rec-mono text-[20px] leading-none font-semibold tracking-[-0.06em] whitespace-nowrap"
       >
         {"</>"}
       </motion.span>
@@ -107,7 +107,7 @@ export function SiteHeader() {
       <div
         aria-hidden="true"
         className={cn(
-          "absolute inset-0 bg-white/85 backdrop-blur-md border-b border-rec-line shadow-[0_8px_24px_-16px_rgba(17,24,39,0.18)] transition-opacity duration-300",
+          "absolute inset-0 bg-white/85 backdrop-blur-md border-b border-rec-line shadow-[0_8px_24px_-16px_rgba(17,24,39,0.18)] transition-opacity duration-200",
           solid ? "opacity-100" : "opacity-0",
         )}
       />

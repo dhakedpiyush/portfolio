@@ -28,8 +28,8 @@ export const PROFILE_FACTS = [
 export const CAREER_PATH = [
   { title: "Developer Intern", year: "2022" },
   { title: "Salesforce Developer", year: "2023" },
-  { title: "Developer L2", year: "2024" },
-  { title: "Project Lead", year: "2026" },
+  { title: "Project Lead", year: "2024" },
+  { title: "Developer L2 & Project Lead", year: "2025" },
 ];
 export const CAREER_CURRENT = { title: "Sr. Developer & Consultant", year: "2026 · CURRENT" };
 
