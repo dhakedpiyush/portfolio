@@ -128,7 +128,8 @@ function buildSubject(fullName: string): string {
 }
 
 const fieldClass = cn(
-  "w-full box-border rounded-[10px] bg-[#1F2937] border border-[#374151] px-3.5 py-2.5 text-[14px] leading-5 text-white placeholder:text-[#9CA3AF] outline-none transition-colors resize-none",
+  // 16px on phones: iOS Safari zooms the page into any field smaller than that.
+  "w-full box-border rounded-[10px] bg-[#1F2937] border border-[#374151] px-3.5 py-2.5 text-[16px] sm:text-[14px] leading-5 text-white placeholder:text-[#9CA3AF] outline-none transition-colors resize-none",
   "hover:border-[#4B5563] focus:border-rec-sky focus:ring-2 focus:ring-rec-sky/25",
 );
 const labelClass = "block mb-1.5 font-rec-mono text-[11px] leading-4 tracking-[0.04em] text-[#9CA3AF]";

@@ -43,7 +43,7 @@ export function PanelHeader({ title, aside, compact }: PanelHeaderProps) {
     <div
       className={cn(
         "flex flex-wrap justify-between items-center gap-x-3 gap-y-1 py-4 border-b border-rec-line",
-        compact ? "px-[22px]" : "px-6",
+        compact ? "px-[22px]" : "px-5 sm:px-6",
       )}
     >
       <h2 className="m-0 text-[16px] leading-[22px] font-bold">{title}</h2>

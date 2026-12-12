@@ -131,9 +131,18 @@
   
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 84px; /* clears the sticky header on anchor jumps */
+    scroll-padding-top: 72px; /* clears the sticky header (56px on phones) on anchor jumps */
     overflow-x: clip; /* not hidden: hidden would break position: sticky */
     max-width: 100%;
+    -webkit-text-size-adjust: 100%; /* stop iOS enlarging text in landscape */
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent; /* no grey flash on tap in iOS Safari */
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 84px; /* 68px header on larger screens */
+    }
   }
 
   body {

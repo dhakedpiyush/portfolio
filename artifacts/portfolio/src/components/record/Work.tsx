@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import {
   CURRENT_ENGAGEMENT,
@@ -9,7 +9,7 @@ import {
   type EngagementVariant,
   type FlowStep,
 } from "./data";
-import { Mono, Panel, PanelHeader } from "./Panel";
+import { Mono, Panel, PanelHeader, focusRing } from "./Panel";
 
 /* ── About ────────────────────────────────────────────────────────── */
 
@@ -17,7 +17,7 @@ export function AboutCard() {
   return (
     <Panel label="About">
       <PanelHeader title="About" />
-      <div className="pt-5 px-6 pb-6 flex flex-col gap-3.5">
+      <div className="pt-5 px-5 pb-6 sm:px-6 flex flex-col gap-3.5">
         <p className="m-0 text-[17px] leading-7 text-pretty">
           I design how Salesforce fits with the systems around it — ERPs, payment gateways, data
           platforms — and then build it in Apex and Lightning Web Components.
@@ -34,14 +34,33 @@ export function AboutCard() {
 
 /* ── Current work: Salesforce ⇄ Databricks ────────────────────────── */
 
-function FlowNode({ title, sub, primary }: { title: string; sub: string; primary?: boolean }) {
+function FlowNode({
+  title,
+  sub,
+  system,
+  primary,
+}: {
+  title: string;
+  sub: string;
+  /** Which side the node is on; shown inside the node on phones, where the column headings are hidden. */
+  system: string;
+  primary?: boolean;
+}) {
   return (
     <div
       className={cn(
-        "flex-[1_1_0] py-3 px-3.5 bg-white rounded-[10px] flex flex-col gap-0.5",
+        "md:flex-[1_1_0] min-w-0 py-3 px-3.5 bg-white rounded-[10px] flex flex-col gap-0.5",
         primary ? "border-[1.5px] border-rec-accent" : "border border-rec-line-strong",
       )}
     >
+      <Mono
+        className={cn(
+          "md:hidden text-[10px] leading-[14px] font-medium tracking-[0.06em]",
+          primary ? "text-rec-accent" : "text-rec-muted",
+        )}
+      >
+        {system}
+      </Mono>
       <span className="text-[14px] leading-5 font-bold">{title}</span>
       <span className="text-[12px] leading-4 text-rec-muted">{sub}</span>
     </div>
@@ -50,7 +69,30 @@ function FlowNode({ title, sub, primary }: { title: string; sub: string; primary
 
 function Connector({ label, direction }: { label: string; direction: "out" | "back" }) {
   return (
-    <div className="flex-[0_0_200px] flex flex-col gap-1 px-3">
+    <>
+      {/* Phones: a short vertical link that always points down to the next node. */}
+      <div className="md:hidden flex items-center gap-3 py-1 pl-6">
+        <div aria-hidden="true" className="flex flex-col items-center h-9 text-rec-accent">
+          <span
+            className={cn(
+              "flex-auto w-0",
+              direction === "out" ? "border-l-[1.5px] border-current" : "border-l-[1.5px] border-dashed border-current",
+            )}
+          />
+          <svg width="10" height="7" viewBox="0 0 10 7" className="flex-none">
+            <path d="M1 1 L5 6 L9 1" fill="none" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+        </div>
+        <Mono className="text-[11px] leading-[14px] text-rec-body">{label}</Mono>
+      </div>
+      <HorizontalConnector label={label} direction={direction} />
+    </>
+  );
+}
+
+function HorizontalConnector({ label, direction }: { label: string; direction: "out" | "back" }) {
+  return (
+    <div className="hidden md:flex flex-[0_0_200px] flex-col gap-1 px-3">
       <Mono className="text-[11px] leading-[14px] text-rec-body text-center">{label}</Mono>
       <div aria-hidden="true" className="flex items-center text-rec-accent">
         {direction === "out" ? (
@@ -84,9 +126,9 @@ export function CurrentWork() {
           </span>
         }
       />
-      <div className="overflow-x-auto bg-rec-subtle">
-        <div className="min-w-[640px] box-border pt-[22px] px-6 pb-5 flex flex-col gap-3">
-          <div className="flex font-rec-mono text-[11px] leading-4 font-medium tracking-[0.06em]">
+      <div className="bg-rec-subtle">
+        <div className="box-border pt-4 px-4 pb-4 md:pt-[22px] md:px-6 md:pb-5 flex flex-col gap-3">
+          <div className="hidden md:flex font-rec-mono text-[11px] leading-4 font-medium tracking-[0.06em]">
             <span className="flex-[1_1_0] text-center text-rec-accent">SALESFORCE</span>
             <span className="flex-[0_0_200px]" />
             <span className="flex-[1_1_0] text-center text-rec-muted">DATABRICKS</span>
@@ -94,19 +136,20 @@ export function CurrentWork() {
 
           <div className="rounded-xl bg-rec-wash pt-3 px-3.5 pb-4 flex flex-col gap-2.5">
             <span className="text-[13px] leading-[18px] font-bold text-rec-tint-ink">1 — Ingest and process</span>
-            <div className="flex items-center">
-              <FlowNode title="Source of truth" sub="Salesforce records" primary />
+            <div className="flex flex-col md:flex-row md:items-center">
+              <FlowNode title="Source of truth" sub="Salesforce records" system="SALESFORCE" primary />
               <Connector label="data ingested" direction="out" />
-              <FlowNode title="AI solution" sub="Processes the ingested data" />
+              <FlowNode title="AI solution" sub="Processes the ingested data" system="DATABRICKS" />
             </div>
           </div>
 
           <div className="rounded-xl bg-rec-chip pt-3 px-3.5 pb-4 flex flex-col gap-2.5">
             <span className="text-[13px] leading-[18px] font-bold text-rec-body">2 — Writeback</span>
-            <div className="flex items-center">
-              <FlowNode title="Writeback handled" sub="Responses applied in Salesforce" primary />
+            {/* Reversed on phones so it reads top to bottom: AI responses → writeback. */}
+            <div className="flex flex-col-reverse md:flex-row md:items-center">
+              <FlowNode title="Writeback handled" sub="Responses applied in Salesforce" system="SALESFORCE" primary />
               <Connector label="writeback responses" direction="back" />
-              <FlowNode title="AI responses" sub="Results sent back" />
+              <FlowNode title="AI responses" sub="Results sent back" system="DATABRICKS" />
             </div>
           </div>
 
@@ -122,7 +165,7 @@ export function CurrentWork() {
           </div>
         </div>
       </div>
-      <p className="m-0 py-3.5 px-6 border-t border-rec-line text-[14px] leading-[21px] text-rec-body">
+      <p className="m-0 py-3.5 px-5 sm:px-6 border-t border-rec-line text-[14px] leading-[21px] text-rec-body">
         For a Sweden-based mining equipment manufacturer, Salesforce stays the source of truth: its
         data is ingested and processed by the Databricks AI solution, and Salesforce handles the
         writeback. I own the Salesforce solution design and the
@@ -174,25 +217,32 @@ const PACKAGE_ICONS = {
 };
 
 function PackageRow({
+  id,
   icon,
   name,
   tag,
   body,
   last,
+  shownOnPhone,
   children,
 }: {
+  id: string;
   icon: ReactNode;
   name: string;
   tag: string;
   body: string;
   last?: boolean;
+  /** Phones show one package at a time (picked with the tabs); wider screens show all four. */
+  shownOnPhone: boolean;
   children: ReactNode;
 }) {
   return (
     <div
+      id={id}
       className={cn(
-        "flex flex-wrap items-center gap-x-6 gap-y-4 py-5 px-6",
-        !last && "border-b border-rec-line",
+        "flex-wrap items-center gap-x-6 gap-y-4 py-5 px-5 sm:px-6",
+        shownOnPhone ? "flex" : "hidden sm:flex",
+        !last && "sm:border-b sm:border-rec-line",
       )}
     >
       <div className="flex-[1_1_220px] min-w-0 flex flex-col gap-2">
@@ -210,9 +260,9 @@ function PackageRow({
       </div>
       <div
         aria-hidden="true"
-        className="flex-[1.5_1_340px] min-w-0 text-[#15171A] bg-[#F3F5F7] rounded-[14px] p-3.5"
+        className="flex-[1.5_1_340px] min-w-0 text-[#15171A] bg-[#F3F5F7] rounded-[14px] p-2 sm:p-3.5"
       >
-        <div className="bg-white border border-[#E4E7EB] rounded-xl p-4 flex flex-col gap-3">{children}</div>
+        <div className="bg-white border border-[#E4E7EB] rounded-xl p-3.5 sm:p-4 flex flex-col gap-3">{children}</div>
       </div>
     </div>
   );
@@ -222,7 +272,7 @@ const tealButton = "rounded-lg bg-[#0F766E] text-white text-[13px] font-semibold
 
 function Check({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-[5px]">
+    <span className="inline-flex items-center gap-[5px] whitespace-nowrap">
       <span className="w-4 h-4 rounded-full bg-[#DCFCE7] text-[#166534] text-[10px] flex items-center justify-center">
         ✓
       </span>
@@ -233,7 +283,15 @@ function Check({ children }: { children: ReactNode }) {
 
 const RECENT_QUOTES = [18, 24, 20, 28, 26, 32, 30, 34, 36, 40];
 
+const PACKAGE_TABS = [
+  { id: "pkg-payments", label: "Payments" },
+  { id: "pkg-tax", label: "Tax" },
+  { id: "pkg-shipping", label: "Shipping" },
+  { id: "pkg-pricing", label: "Pricing" },
+];
+
 export function ManagedPackages() {
+  const [shown, setShown] = useState(0);
   return (
     <Panel id="packages">
       <PanelHeader
@@ -245,7 +303,29 @@ export function ManagedPackages() {
         }
       />
 
+      {/* Phones: pick one package at a time instead of scrolling past all four. */}
+      <div aria-label="Choose a package" className="sm:hidden flex gap-1 mx-5 mt-4 p-1 rounded-xl bg-rec-chip">
+        {PACKAGE_TABS.map((tab, i) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setShown(i)}
+            aria-pressed={shown === i}
+            aria-controls={tab.id}
+            className={cn(
+              "flex-1 h-9 rounded-lg text-[13px] font-semibold transition-colors",
+              shown === i ? "bg-white text-rec-ink shadow-[0_1px_2px_rgba(17,24,39,0.12)]" : "text-rec-muted",
+              focusRing,
+            )}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
       <PackageRow
+        id="pkg-payments"
+        shownOnPhone={shown === 0}
         icon={PACKAGE_ICONS.payments}
         name="Payments"
         tag="AUTHVIA"
@@ -264,16 +344,18 @@ export function ManagedPackages() {
           </div>
           <span className={cn(tealButton, "h-[34px] px-3.5 leading-[34px]")}>Send payment link</span>
         </div>
-        <div className="flex items-center gap-2 text-[12px] leading-4 font-medium">
+        <div className="flex items-center gap-1.5 sm:gap-2 text-[11.5px] sm:text-[12px] leading-4 font-medium">
           <Check>Link sent</Check>
-          <span className="flex-[1_1_8px] h-[1.5px] bg-[#DDE1E6]" />
+          <span className="flex-[1_1_4px] h-[1.5px] bg-[#DDE1E6]" />
           <Check>Authorised</Check>
-          <span className="flex-[1_1_8px] h-[1.5px] bg-[#DDE1E6]" />
+          <span className="flex-[1_1_4px] h-[1.5px] bg-[#DDE1E6]" />
           <Check>Recorded</Check>
         </div>
       </PackageRow>
 
       <PackageRow
+        id="pkg-tax"
+        shownOnPhone={shown === 1}
         icon={PACKAGE_ICONS.tax}
         name="Tax"
         tag="AVALARA"
@@ -309,6 +391,8 @@ export function ManagedPackages() {
       </PackageRow>
 
       <PackageRow
+        id="pkg-shipping"
+        shownOnPhone={shown === 2}
         icon={PACKAGE_ICONS.shipping}
         name="Shipping"
         tag="FEDEX · DHL · UPS"
@@ -346,6 +430,8 @@ export function ManagedPackages() {
       </PackageRow>
 
       <PackageRow
+        id="pkg-pricing"
+        shownOnPhone={shown === 3}
         icon={PACKAGE_ICONS.pricing}
         name="Dynamic pricing"
         tag="AI · AVIATION PARTS"
@@ -393,7 +479,7 @@ export function ManagedPackages() {
         </div>
       </PackageRow>
 
-      <p className="m-0 py-3 px-6 border-t border-rec-line bg-rec-subtle text-[12px] leading-[18px] text-rec-muted">
+      <p className="m-0 py-3 px-5 sm:px-6 border-t border-rec-line bg-rec-subtle text-[12px] leading-[18px] text-rec-muted">
         Screens are drawn illustrations, not product screenshots.
       </p>
     </Panel>
@@ -460,12 +546,12 @@ const CARD_STYLES: Record<
   },
 };
 
-function EngagementCard({ e }: { e: Engagement }) {
+function EngagementCard({ e, className }: { e: Engagement; className?: string }) {
   const s = CARD_STYLES[e.variant];
   return (
-    <article className={cn("rounded-[14px] p-5 flex flex-col gap-2", s.card)}>
+    <article className={cn("rounded-[14px] p-4 sm:p-5 flex-col gap-2", s.card, className ?? "flex")}>
       <Mono className={cn("text-[11px] leading-4", s.eyebrow)}>{e.eyebrow}</Mono>
-      <span className={cn("text-[30px] leading-[1.05] font-extrabold tracking-[-0.035em]", s.sector)}>
+      <span className={cn("text-[26px] sm:text-[30px] leading-[1.05] font-extrabold tracking-[-0.035em]", s.sector)}>
         {e.sector}
       </span>
       <h3 className="mt-1.5 mb-0 text-[15px] leading-[21px] font-bold">{e.title}</h3>
@@ -514,12 +600,22 @@ const FEATURED_STYLES = {
   },
 } as const;
 
+/** Glue each arrow to the step after it, so a wrapped line never ends on a dangling arrow. */
+function groupSteps(steps: FeaturedEngagementData["flows"][number]["steps"]) {
+  const groups: (typeof steps)[] = [];
+  steps.forEach((step, i) => {
+    if (i > 0 && steps[i - 1].kind === "arrow") groups[groups.length - 1].push(step);
+    else groups.push([step]);
+  });
+  return groups;
+}
+
 function FeaturedCard({ data, tone }: { data: FeaturedEngagementData; tone: keyof typeof FEATURED_STYLES }) {
   const s = FEATURED_STYLES[tone];
   return (
     <article
       className={cn(
-        "rounded-[14px] text-white p-[clamp(18px,2.4vw,26px)] flex flex-wrap items-center gap-x-7 gap-y-5",
+        "rounded-[14px] text-white p-[clamp(16px,2.4vw,26px)] flex flex-wrap items-center gap-x-7 gap-y-5",
         s.card,
       )}
     >
@@ -532,28 +628,32 @@ function FeaturedCard({ data, tone }: { data: FeaturedEngagementData; tone: keyo
             </span>
           )}
         </div>
-        <span className={cn("text-[44px] leading-none font-extrabold tracking-[-0.04em]", s.sector)}>
+        <span className={cn("text-[38px] sm:text-[44px] leading-none font-extrabold tracking-[-0.04em]", s.sector)}>
           {data.sector}
         </span>
         <h3 className="mt-1 mb-0 text-[17px] leading-6 font-bold">{data.title}</h3>
         <p className={cn("m-0 text-[14px] leading-[22px]", s.body)}>{data.body}</p>
       </div>
-      <div className={cn("flex-[1_1_300px] min-w-0 rounded-[10px] p-4 flex flex-col gap-3.5", s.panel)}>
+      <div className={cn("flex-[1_1_300px] min-w-0 rounded-[10px] p-3.5 sm:p-4 flex flex-col gap-3.5", s.panel)}>
         {data.flows.map((flow) => (
           <div key={flow.label} className="flex flex-col gap-2">
             <Mono className={cn("text-[10px] leading-[14px]", s.label)}>{flow.label}</Mono>
             <div className="flex flex-wrap items-center gap-1.5 text-[13px] leading-[18px] font-semibold">
-              {flow.steps.map((step, i) =>
-                step.kind === "arrow" ? (
-                  <span key={i} aria-hidden="true" className={s.arrow}>
-                    {step.text}
-                  </span>
-                ) : (
-                  <span key={i} className={cn("rounded-[7px] py-1.5 px-2.5", s[step.kind])}>
-                    {step.text}
-                  </span>
-                ),
-              )}
+              {groupSteps(flow.steps).map((group, g) => (
+                <span key={g} className="inline-flex items-center gap-1.5">
+                  {group.map((step, i) =>
+                    step.kind === "arrow" ? (
+                      <span key={i} aria-hidden="true" className={s.arrow}>
+                        {step.text}
+                      </span>
+                    ) : (
+                      <span key={i} className={cn("rounded-[7px] py-1.5 px-2.5", s[step.kind])}>
+                        {step.text}
+                      </span>
+                    ),
+                  )}
+                </span>
+              ))}
             </div>
           </div>
         ))}
@@ -562,22 +662,46 @@ function FeaturedCard({ data, tone }: { data: FeaturedEngagementData; tone: keyo
   );
 }
 
+/** Phones show this many of the smaller cards until "Show more" is tapped. */
+const PHONE_PREVIEW = 2;
+
 export function Engagements() {
+  const [expanded, setExpanded] = useState(false);
+  const hiddenOnPhone = ENGAGEMENTS.length - PHONE_PREVIEW;
   return (
     <Panel id="engagements">
       <PanelHeader
         title={`Client engagements (${ENGAGEMENTS.length + 2})`}
         aside={<span className="text-[13px] leading-[18px] text-rec-muted">Client names withheld · four continents</span>}
       />
-      <div className="p-5 flex flex-col gap-3">
+      <div className="p-3 sm:p-5 flex flex-col gap-3">
         <FeaturedCard data={CURRENT_ENGAGEMENT} tone="accent" />
         <FeaturedCard data={FEATURED_ENGAGEMENT} tone="dark" />
 
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-3">
-          {ENGAGEMENTS.map((e) => (
-            <EngagementCard key={e.eyebrow} e={e} />
+        <div id="more-engagements" className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-3">
+          {ENGAGEMENTS.map((e, i) => (
+            <EngagementCard
+              key={e.eyebrow}
+              e={e}
+              className={!expanded && i >= PHONE_PREVIEW ? "hidden sm:flex" : "flex"}
+            />
           ))}
         </div>
+
+        {!expanded && hiddenOnPhone > 0 && (
+          <button
+            type="button"
+            onClick={() => setExpanded(true)}
+            aria-controls="more-engagements"
+            aria-expanded={false}
+            className={cn(
+              "sm:hidden h-11 rounded-[10px] border border-rec-line-strong bg-white text-[14px] font-semibold text-rec-ink",
+              focusRing,
+            )}
+          >
+            Show {hiddenOnPhone} more engagements
+          </button>
+        )}
       </div>
     </Panel>
   );
